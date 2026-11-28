@@ -1,0 +1,23 @@
+/* Gaya tambahan di luar Tailwind */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* lensa biru di logo, seperti Pokédex asli */
+.lens {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #bfe6ff, #2d8cff 55%, #0b4fb3);
+  border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(0,0,0,.15);
+}
+
+.poke-card { transition: transform .2s ease, box-shadow .2s ease; }
+.poke-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -10px rgba(19,41,75,.35); }
+.poke-card img { filter: drop-shadow(0 8px 8px rgba(0,0,0,.18)); }
+
+.skeleton { background: linear-gradient(90deg,#d9e4ee 25%,#e8f0f7 50%,#d9e4ee 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.stat-fill { transition: width .6s cubic-bezier(.2,.8,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

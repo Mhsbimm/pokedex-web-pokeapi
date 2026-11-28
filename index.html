@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokédex Lab – Jelajahi Pokémon dengan PokéAPI</title>
+  <meta name="description" content="Pokédex interaktif: cari, filter berdasarkan tipe, dan lihat statistik Pokémon. HTML, TailwindCSS, JavaScript, PokéAPI." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { display: ["Sora", "sans-serif"], sans: ['"DM Sans"', "sans-serif"] },
+      colors: { dex: "#E8F0F7", navy: "#13294B", signal: "#E63946" }
+    } } };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-dex text-navy font-sans antialiased">
+
+  <header class="sticky top-0 z-30 bg-signal text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 font-display font-extrabold text-xl">
+        <span class="lens" aria-hidden="true"></span> Pokédex Lab
+      </a>
+      <button id="favBtn" class="bg-white/15 hover:bg-white/25 transition rounded-full px-4 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+        ♥ Favorit <span id="favCount" class="ml-1 bg-white text-signal rounded-full px-2 text-xs font-bold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-5 pt-10 pb-6">
+    <h1 class="font-display font-extrabold text-4xl sm:text-5xl leading-tight max-w-2xl">Temukan Pokémon favoritmu.</h1>
+    <p class="mt-3 text-navy/70 max-w-xl">Ketik nama atau nomor, pilih tipe, lalu buka kartunya untuk melihat statistik lengkap.</p>
+
+    <form id="searchForm" class="mt-6 flex flex-col sm:flex-row gap-3" role="search">
+      <label for="q" class="sr-only">Cari Pokémon</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Cari: pikachu, char, 25…"
+        class="flex-1 rounded-2xl bg-white px-5 py-3.5 shadow-sm placeholder:text-navy/40 focus:outline focus:outline-2 focus:outline-navy" />
+      <select id="gen" aria-label="Generasi" class="rounded-2xl bg-white px-4 py-3.5 shadow-sm focus:outline focus:outline-2 focus:outline-navy">
+        <option value="0-151">Gen 1 (Kanto)</option>
+        <option value="151-251">Gen 2 (Johto)</option>
+        <option value="251-386">Gen 3 (Hoenn)</option>
+        <option value="386-493">Gen 4 (Sinnoh)</option>
+        <option value="0-1025">Semua generasi</option>
+      </select>
+    </form>
+
+    <div id="types" class="mt-5 flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Filter tipe"></div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-5 pb-16">
+    <p id="info" class="text-sm text-navy/60 mb-4" aria-live="polite"></p>
+    <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    <div id="state" class="hidden text-center py-20"></div>
+    <div class="text-center mt-10"><button id="more" class="hidden bg-navy text-white font-bold px-8 py-3.5 rounded-2xl hover:bg-navy/90 transition">Muat lebih banyak</button></div>
+  </main>
+
+  <footer class="border-t border-navy/10 py-8 text-center text-sm text-navy/60">
+    Data dari <a class="underline" href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a> · Tugas 8
+  </footer>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <div id="backdrop" class="absolute inset-0 bg-navy/70"></div>
+    <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center sm:p-6 pointer-events-none">
+      <div id="modalBody" class="pointer-events-auto bg-white w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-6 z-[60] bg-navy text-white text-sm px-4 py-2 rounded-full opacity-0 pointer-events-none transition-opacity"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
